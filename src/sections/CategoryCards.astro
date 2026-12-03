@@ -4,34 +4,29 @@ import cardHogarImg from "../assets/images/home-card-hogar.jpg";
 import cardPymesImg from "../assets/images/home-card-pymes.jpg";
 import cardIndustriaImg from "../assets/images/home-card-industria.jpg";
 import Icon from "../components/Icon.astro";
-import { inquiry } from "../data/contact";
 
 const hogarImage = await getImage({ src: cardHogarImg, width: 900 });
 const pymesImage = await getImage({ src: cardPymesImg, width: 900 });
 const industriaImage = await getImage({ src: cardIndustriaImg, width: 900 });
 
+// Each whole card links to /productos/ (management dropped the inquiry
+// buttons). The arrow chip is the visible cue that the card is clickable.
 const cards = [
   {
     title: "Hogar",
-    cta: "Pedí tu kit",
     icon: "icon-home-fridge",
-    topic: "hogar" as const,
     image: hogarImage.src,
     featured: true,
   },
   {
     title: "Pymes",
-    cta: "Pedí tu presupuesto",
     icon: "icon-commercial-pos",
-    topic: "empresas" as const,
     image: pymesImage.src,
     featured: false,
   },
   {
     title: "Industria y Agro",
-    cta: "Pedí tu presupuesto",
     icon: "icon-industrial-factory",
-    topic: "industria" as const,
     image: industriaImage.src,
     featured: false,
   },
@@ -51,7 +46,7 @@ const iconClasses = (featured: boolean) =>
 // No data-reveal here on purpose. These cards straddle the hero's bottom edge,
 // which ties them to the viewport bottom (the hero is always 100vh) — the
 // hidden state's translateY pushes them just outside the observer's margin, so
-// they would never reveal on load and the page's primary CTAs would sit
+// they would never reveal on load and the page's entry cards would sit
 // invisible until the first scroll. At-the-fold content is not scroll-revealed.
 ---
 
@@ -65,7 +60,11 @@ const iconClasses = (featured: boolean) =>
   >
     {
       cards.map((card) => (
-        <div>
+        <a
+          href="/productos/"
+          aria-label={`Ver productos: ${card.title}`}
+          class="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange"
+        >
           <article class="group/card relative flex h-full min-h-56 flex-col justify-between overflow-hidden rounded-2xl bg-brand p-6 shadow-lg transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl">
             <div
               class:list={[
@@ -90,21 +89,19 @@ const iconClasses = (featured: boolean) =>
               <Icon name={card.icon} size="2.75rem" class="text-white" />
             </div>
 
-            <div class="relative z-10 flex flex-col items-start gap-3">
+            <div class="relative z-10 flex items-center justify-between gap-3">
               <h3 class="text-xl font-bold tracking-wide text-white uppercase">
                 {card.title}
               </h3>
-              <a
-                href={inquiry.href(card.topic)}
-                target={inquiry.opensNewTab ? "_blank" : undefined}
-                rel={inquiry.opensNewTab ? "noopener noreferrer" : undefined}
-                class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-brand transition-transform hover:scale-105"
+              <span
+                aria-hidden="true"
+                class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-brand transition-transform group-hover/card:translate-x-1"
               >
-                {card.cta}
-              </a>
+                &rarr;
+              </span>
             </div>
           </article>
-        </div>
+        </a>
       ))
     }
   </div>

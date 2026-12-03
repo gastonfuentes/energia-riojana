@@ -15,6 +15,8 @@ import imgIluminacion from "../assets/images/project-iluminacion.jpg";
 export interface Project {
   slug: string;
   tag: string;
+  /** Optional lifecycle badge shown next to the tag, e.g. a closed program. */
+  status?: "Finalizado";
   title: string;
   subtitle: string;
   description: string[];
@@ -28,6 +30,7 @@ export const projects: Project[] = [
   {
     slug: "llama-solar",
     tag: "Programa",
+    status: "Finalizado",
     title: "Llama Solar",
     subtitle: "Energía solar para hogares riojanos",
     description: [

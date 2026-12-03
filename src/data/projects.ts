@@ -48,9 +48,9 @@ export const projects: Project[] = [
     imageAlt: "Vivienda riojana con paneles solares del programa Llama Solar",
   },
   {
-    slug: "parques-aislados-bermejo",
-    tag: "Aislados",
-    title: "Parques Solares Aislados — Bermejo",
+    slug: "programa-ser",
+    tag: "Programa",
+    title: "Programa SER — Soberanía Energética Rural",
     subtitle: "Energía para todos",
     description: [
       "Creemos que el acceso a la energía eléctrica es un derecho esencial. Por eso diseñamos e instalamos parques solares aislados (off grid) en zonas rurales y alejadas, donde es técnica o económicamente inviable extender líneas eléctricas convencionales.",

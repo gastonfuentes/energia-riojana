@@ -40,11 +40,20 @@ const { project, flip = false } = Astro.props;
     style="--reveal-delay:160ms"
     class="flex flex-col items-start gap-4 md:w-3/5"
   >
-    <span
-      class="rounded-full bg-brand px-4 py-1 text-xs font-bold tracking-wide text-white uppercase"
-    >
-      {project.tag}
-    </span>
+    <div class="flex flex-wrap items-center gap-2">
+      <span
+        class="rounded-full bg-brand px-4 py-1 text-xs font-bold tracking-wide text-white uppercase"
+      >
+        {project.tag}
+      </span>
+      {
+        project.status && (
+          <span class="rounded-full bg-gray-200 px-4 py-1 text-xs font-bold tracking-wide text-gray-700 uppercase">
+            {project.status}
+          </span>
+        )
+      }
+    </div>
     <h2>{project.title}</h2>
     <p class="text-eyebrow text-brand">{project.subtitle}</p>
     {project.description.map((p) => <p class="text-gray-600">{p}</p>)}

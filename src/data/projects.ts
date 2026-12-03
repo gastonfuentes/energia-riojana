@@ -15,6 +15,8 @@ import imgIluminacion from "../assets/images/project-iluminacion.jpg";
 export interface Project {
   slug: string;
   tag: string;
+  /** Optional lifecycle badge shown next to the tag, e.g. a closed program. */
+  status?: "Finalizado";
   title: string;
   subtitle: string;
   description: string[];
@@ -28,6 +30,7 @@ export const projects: Project[] = [
   {
     slug: "llama-solar",
     tag: "Programa",
+    status: "Finalizado",
     title: "Llama Solar",
     subtitle: "Energía solar para hogares riojanos",
     description: [
@@ -45,9 +48,9 @@ export const projects: Project[] = [
     imageAlt: "Vivienda riojana con paneles solares del programa Llama Solar",
   },
   {
-    slug: "parques-aislados-bermejo",
-    tag: "Aislados",
-    title: "Parques Solares Aislados — Bermejo",
+    slug: "programa-ser",
+    tag: "Programa",
+    title: "Programa SER — Soberanía Energética Rural",
     subtitle: "Energía para todos",
     description: [
       "Creemos que el acceso a la energía eléctrica es un derecho esencial. Por eso diseñamos e instalamos parques solares aislados (off grid) en zonas rurales y alejadas, donde es técnica o económicamente inviable extender líneas eléctricas convencionales.",
